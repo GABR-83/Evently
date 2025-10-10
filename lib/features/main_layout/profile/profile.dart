@@ -1,0 +1,82 @@
+import 'package:even/core/resources/assets_manager.dart';
+import 'package:even/core/resources/colors_manager.dart';
+import 'package:even/features/main_layout/profile/drop_down_menu_item.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+import '../../../l10n/app_localizations.dart';
+
+class Profile extends StatelessWidget {
+  const Profile({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          padding: EdgeInsets.all(16.sp),
+          width: double.infinity,
+
+          decoration: BoxDecoration(
+            color: ColorsManager.blue,
+            borderRadius: BorderRadius.only(
+              bottomLeft: Radius.circular(66.r)
+            )
+          ),
+          child: SafeArea(
+            top: true,
+            bottom: false,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+              Image.asset(ImagesManager.profileImage),
+                SizedBox(width: 16.w,),
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text("Gabr",style: GoogleFonts.inter(fontSize: 24.sp,fontWeight: FontWeight.bold,color: ColorsManager.white),),
+                    Text("gabr832@gmail.com",style: GoogleFonts.inter(fontSize: 16.sp,fontWeight: FontWeight.w500,color: ColorsManager.white),)
+                  ],
+                )
+              ],
+            ),
+          ),
+        ),
+        SizedBox(height: 24.h,),
+        DropDownMenuItem(
+          label: AppLocalizations.of(context)!.language,
+          selectedItem:"English",
+          menuItems: ["English","Arabic"],),
+        SizedBox(height: 16.h,),
+        DropDownMenuItem(
+          label:AppLocalizations.of(context)!.theme,
+          selectedItem: AppLocalizations.of(context)!.light,
+          menuItems: [AppLocalizations.of(context)!.light,AppLocalizations.of(context)!.dark],),
+       SizedBox(height: 200.h,),
+        Container(
+          margin: EdgeInsets.symmetric(horizontal: 14),
+          child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                padding: EdgeInsets.symmetric(vertical: 16,horizontal: 16),
+                backgroundColor: ColorsManager.red,
+                foregroundColor: ColorsManager.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16.r)
+                )
+              ),
+              onPressed: (){},
+              child: Row(
+                children: [
+                  Icon(Icons.logout_outlined),
+                  SizedBox(width: 8.w,),
+                  Text(AppLocalizations.of(context)!.logout)
+                ],
+              )),
+        )
+      ],
+    );
+  }
+}
