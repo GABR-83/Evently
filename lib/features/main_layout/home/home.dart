@@ -69,7 +69,7 @@ class _HomeState extends State<Home> {
                     ),
                   ),
                  CustomTabBar(
-                   categories: CategoryModel.categoriesWithAll,
+                   categories: CategoryModel.getCategoryModelWithAll(context),
                    selectedBgColor: ColorsManager.whiteBlue,
                    selectedFgColor: ColorsManager.blue,
                    unSelectedBgColor: Colors.transparent,
@@ -83,7 +83,7 @@ class _HomeState extends State<Home> {
           separatorBuilder: (context,index)=>SizedBox(height: 16.h,),
           itemBuilder: (context,index)=>EventItem(
             event: EventModel(
-                category: CategoryModel.categoriesWithAll[2],
+                category: CategoryModel.getCategoryModelWithAll(context)[2],
                 title: "title",
                 description: "description",
                 dateTime: DateTime.now(),

@@ -40,7 +40,7 @@ class Favourite extends StatelessWidget {
                 itemBuilder:
                   (context,index)=>EventItem(
                       event:EventModel(
-                          category:CategoryModel.categoriesWithAll[2],
+                          category:CategoryModel.getCategoryModelWithAll(context)[2],
                           title: "title",
                           description: "description",
                           dateTime: DateTime.now(),

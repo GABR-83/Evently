@@ -1,9 +1,12 @@
 import 'package:even/core/resources/assets_manager.dart';
 import 'package:even/core/resources/colors_manager.dart';
 import 'package:even/features/main_layout/profile/drop_down_menu_item.dart';
+import 'package:even/providers/language_provider.dart';
+import 'package:even/providers/theme_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 
 import '../../../l10n/app_localizations.dart';
 
@@ -12,6 +15,8 @@ class Profile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var themeProvider=Provider.of<ThemeProvider>(context);
+    var languageProvider=Provider.of<LanguageProvider>(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -47,13 +52,20 @@ class Profile extends StatelessWidget {
         ),
         SizedBox(height: 24.h,),
         DropDownMenuItem(
+         onChange: (newLang){
+           languageProvider.changeAppLang(newLang=="English"?"en":"ar");
+         },
           label: AppLocalizations.of(context)!.language,
-          selectedItem:"English",
+          selectedItem:languageProvider.isEnglishEnabled?"English":"Arabic",
           menuItems: ["English","Arabic"],),
         SizedBox(height: 16.h,),
         DropDownMenuItem(
+          onChange: (newTheme){
+            themeProvider.changeAppTheme(
+                newTheme==AppLocalizations.of(context)?.light?ThemeMode.light:ThemeMode.dark);
+          },
           label:AppLocalizations.of(context)!.theme,
-          selectedItem: AppLocalizations.of(context)!.light,
+          selectedItem:themeProvider.isDarkEnabled?AppLocalizations.of(context)!.dark:AppLocalizations.of(context)!.light,
           menuItems: [AppLocalizations.of(context)!.light,AppLocalizations.of(context)!.dark],),
        SizedBox(height: 200.h,),
         Container(
