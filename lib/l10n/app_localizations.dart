@@ -227,13 +227,13 @@ abstract class AppLocalizations {
   /// No description provided for @light.
   ///
   /// In en, this message translates to:
-  /// **'Light'**
+  /// **'light'**
   String get light;
 
   /// No description provided for @dark.
   ///
   /// In en, this message translates to:
-  /// **'Dark'**
+  /// **'dark'**
   String get dark;
 
   /// No description provided for @logout.

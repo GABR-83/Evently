@@ -72,10 +72,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get theme => 'Theme';
 
   @override
-  String get light => 'Light';
+  String get light => 'light';
 
   @override
-  String get dark => 'Dark';
+  String get dark => 'dark';
 
   @override
   String get logout => 'Logout';

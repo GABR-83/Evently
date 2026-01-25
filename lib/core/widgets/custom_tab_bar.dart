@@ -27,7 +27,7 @@ class _CustomTabBarState extends State<CustomTabBar> {
   @override
   Widget build(BuildContext context) {
     return  DefaultTabController(
-      length: CategoryModel.categoriesWithAll.length,
+      length: CategoryModel.getCategoryModelWithAll(context).length,
       child: TabBar(
           onTap: (index){
             setState(() {
