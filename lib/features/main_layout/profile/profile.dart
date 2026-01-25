@@ -1,8 +1,12 @@
 import 'package:even/core/resources/assets_manager.dart';
 import 'package:even/core/resources/colors_manager.dart';
+import 'package:even/core/routes_manager.dart';
 import 'package:even/features/main_layout/profile/drop_down_menu_item.dart';
+import 'package:even/firebase/firebase_service.dart';
+import 'package:even/models/user_model.dart';
 import 'package:even/providers/language_provider.dart';
 import 'package:even/providers/theme_provider.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -10,9 +14,14 @@ import 'package:provider/provider.dart';
 
 import '../../../l10n/app_localizations.dart';
 
-class Profile extends StatelessWidget {
+class Profile extends StatefulWidget {
   const Profile({super.key});
 
+  @override
+  State<Profile> createState() => _ProfileState();
+}
+
+class _ProfileState extends State<Profile> {
   @override
   Widget build(BuildContext context) {
     var themeProvider=Provider.of<ThemeProvider>(context);
@@ -42,8 +51,8 @@ class Profile extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text("Gabr",style: GoogleFonts.inter(fontSize: 24.sp,fontWeight: FontWeight.bold,color: ColorsManager.white),),
-                    Text("gabr832@gmail.com",style: GoogleFonts.inter(fontSize: 16.sp,fontWeight: FontWeight.w500,color: ColorsManager.white),)
+                    Text(UserModel.currentUser!.name,style: GoogleFonts.inter(fontSize: 24.sp,fontWeight: FontWeight.bold,color: ColorsManager.white),),
+                    Text(UserModel.currentUser!.email,style: GoogleFonts.inter(fontSize: 16.sp,fontWeight: FontWeight.w500,color: ColorsManager.white),)
                   ],
                 )
               ],
@@ -79,7 +88,7 @@ class Profile extends StatelessWidget {
                   borderRadius: BorderRadius.circular(16.r)
                 )
               ),
-              onPressed: (){},
+              onPressed: _logout,
               child: Row(
                 children: [
                   Icon(Icons.logout_outlined),
@@ -90,5 +99,10 @@ class Profile extends StatelessWidget {
         )
       ],
     );
+  }
+
+  void _logout() async{
+     FirebaseService.logOut();
+    Navigator.pushReplacementNamed(context, RoutesManager.login);
   }
 }

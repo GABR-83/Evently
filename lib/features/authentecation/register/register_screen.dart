@@ -1,11 +1,17 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:even/core/resources/assets_manager.dart';
 import 'package:even/core/resources/colors_manager.dart';
+import 'package:even/core/resources/constants.dart';
 import 'package:even/core/routes_manager.dart';
+import 'package:even/core/ui_utils.dart';
 import 'package:even/core/utils.dart';
 import 'package:even/core/widgets/custom_elevated_button.dart';
 import 'package:even/core/widgets/custom_text_button.dart';
 import 'package:even/core/widgets/custom_text_form_field.dart';
+import 'package:even/firebase/firebase_service.dart';
 import 'package:even/l10n/app_localizations.dart';
+import 'package:even/models/user_model.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -68,7 +74,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   validator: (input){
                     if(input==null||input.trim().isEmpty){
                         return AppLocalizations.of(context)!.required_name;
-                    }if(input.length<5){
+                    }if(input.length<4){
                       return AppLocalizations.of(context)!.name_must_be_bigger;
                     }
                     return null;
@@ -155,9 +161,30 @@ class _RegisterScreenState extends State<RegisterScreen> {
     );
   }
 
-  void _createAccount() {
-   if(formKey.currentState?.validate()==false)return;
-   print("now ,email has crated");
+  void _createAccount() async{
+   try {
+      if (formKey.currentState?.validate() == false) return;
+      UIUtils.showLoadingDialog(context);
+    UserCredential credential= await  FirebaseService.register(emailController.text, passwordController.text);
+   await FirebaseService.addUserToFirestore(
+       UserModel(
+           id: credential.user!.uid,
+           name: nameController.text,
+           email: emailController.text));
+    UIUtils.hideDialog(context);
+      Navigator.pushReplacementNamed(context, RoutesManager.login);
+    }on FirebaseAuthException catch(exception){
+     UIUtils.hideDialog(context);
+     if(exception.code==FirebaseConstants.weakPasswordCode){
+       UIUtils.showMessage(context, FirebaseConstants.weakPasswordMessage);
+     }else if(exception.code==FirebaseConstants.emailInUseCode){
+       UIUtils.showMessage(context, FirebaseConstants.emailInUseMessage);
+
+     }
+   }catch(exeption){
+     UIUtils.hideDialog(context);
+     UIUtils.showMessage(context, FirebaseConstants.filedToRegisterMessage);
+   }
   }
 }
 

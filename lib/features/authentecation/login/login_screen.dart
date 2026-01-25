@@ -1,10 +1,15 @@
 import 'package:even/core/resources/assets_manager.dart';
 import 'package:even/core/resources/colors_manager.dart';
+import 'package:even/core/resources/constants.dart';
 import 'package:even/core/routes_manager.dart';
+import 'package:even/core/ui_utils.dart';
 import 'package:even/core/utils.dart';
 import 'package:even/core/widgets/custom_elevated_button.dart';
 import 'package:even/core/widgets/custom_text_button.dart';
 import 'package:even/core/widgets/custom_text_form_field.dart';
+import 'package:even/firebase/firebase_service.dart';
+import 'package:even/models/user_model.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -27,8 +32,15 @@ class _LoginScreenState extends State<LoginScreen> {
   void initState() {
     // TODO: implement initState
     super.initState();
+    navigate();
     emailController=TextEditingController();
     passwordController=TextEditingController();
+  }
+  navigate()async{
+    if (FirebaseAuth.instance.currentUser!=null){
+      UserModel.currentUser=await FirebaseService.getUserFromFirestore(FirebaseAuth.instance.currentUser!.uid);
+    Navigator.pushReplacementNamed(context, RoutesManager.mainLayout);
+    }
   }
   @override
   void dispose() {
@@ -80,7 +92,7 @@ class _LoginScreenState extends State<LoginScreen> {
                    },
                    suffixIcon: IconButton(onPressed: (){secure=!secure;
                      setState(() {
-      
+
                      });},
                        icon: Icon(secure?Icons.visibility_off:Icons.visibility)),
                    keyboardType: TextInputType.visiblePassword,),
@@ -97,7 +109,7 @@ class _LoginScreenState extends State<LoginScreen> {
                      CustomTextButton(onPress: (){
                        Navigator.pushNamed(context, RoutesManager.register);
                      }, text: AppLocalizations.of(context)!.create_account,)
-      
+
                    ],
                  ),
                  SizedBox(height: 24.h,),
@@ -116,7 +128,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       borderRadius: BorderRadius.circular(12.r),
                     ),
                        side: BorderSide(color: ColorsManager.blue,width: 1.w)
-      
+
                    ),
                  onPressed: (){},
                      child: Row(
@@ -135,8 +147,23 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  void _login() {
+  void _login() async{
     if(formKey.currentState?.validate()==false)return;
-    Navigator.pushReplacementNamed(context, RoutesManager.mainLayout);
+    try{
+      UIUtils.showLoadingDialog(context);
+     UserCredential userCredential= await FirebaseService.login(emailController.text, passwordController.text);
+    UserModel.currentUser=await FirebaseService.getUserFromFirestore(userCredential.user!.uid);
+
+    ///المفؤروض اخدهم هنا بقى وابعتهم
+      UIUtils.hideDialog(context);
+      Navigator.pushReplacementNamed(context, RoutesManager.mainLayout);
+    }on FirebaseAuthException catch (exception){
+     UIUtils.hideDialog(context);
+     UIUtils.showMessage(context, FirebaseConstants.wrongEmailOrPassword);
+    }catch(exception){
+      UIUtils.hideDialog(context);
+      UIUtils.showMessage(context, FirebaseConstants.filedToLoginMessage);
+    }
   }
 }
+

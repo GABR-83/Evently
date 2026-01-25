@@ -1,8 +1,10 @@
 import 'package:even/core/resources/colors_manager.dart';
+import 'package:even/providers/theme_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 
 class CustomTextFormField extends StatelessWidget {
   const CustomTextFormField({super.key,
@@ -26,7 +28,11 @@ class CustomTextFormField extends StatelessWidget {
  final int lines;
   @override
   Widget build(BuildContext context) {
+    ThemeProvider themeProvider=Provider.of<ThemeProvider>(context);
     return  TextFormField(
+      style: TextStyle(
+        color: themeProvider.isDarkEnabled?ColorsManager.white:ColorsManager.black
+      ),
       maxLines: lines,
       controller: controller,
       validator: validator,

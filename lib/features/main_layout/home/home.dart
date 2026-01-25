@@ -4,6 +4,7 @@ import 'package:even/core/widgets/custom_tab_item.dart';
 import 'package:even/core/widgets/event_item.dart';
 import 'package:even/models/category_model.dart';
 import 'package:even/models/event_model.dart';
+import 'package:even/models/user_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -47,7 +48,7 @@ class _HomeState extends State<Home> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(AppLocalizations.of(context)!.welcome_message,style: Theme.of(context).textTheme.headlineSmall),
-                          Text("Abdelrahman",
+                          Text(UserModel.currentUser!.name,
                           style: Theme.of(context).textTheme.headlineLarge),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.start,
@@ -61,7 +62,10 @@ class _HomeState extends State<Home> {
                         ),
                       Spacer(),
                       Icon(Icons.light_mode,),
-                        Card(child: Padding(
+                        SizedBox(width: 4.w,),
+                        Card(
+                              color: ColorsManager.ofwhite,
+                            child: Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: Text("EN",style: Theme.of(context).textTheme.labelSmall),
                         ))
